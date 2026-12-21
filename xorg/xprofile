@@ -1,0 +1,13 @@
+setxkbmap -layout us,ru -option grp:alt_shift_toggle
+feh --bg-fill "$HOME/yuki-dotfiles/wallpapers/ado3.jpg" &
+# Picom compositor
+picom --config "$HOME/.config/picom/picom.conf" --daemon
+
+while true; do
+  LAYOUT=$(xkb-switch | tr '[:lower:]' '[:upper:]')
+  VOLUME=$(amixer -c 1 get Master | awk -F'[][]' '/%/ {print $2; exit}')
+  TIME=$(date '+%H:%M')
+
+  xsetroot -name "$LAYOUT | VOL $VOLUME | $TIME"
+  sleep 2
+done &
