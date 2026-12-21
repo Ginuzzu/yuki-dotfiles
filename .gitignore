@@ -1,0 +1,17 @@
+# Temporary files
+*.bak
+*.tmp
+*~
+
+# Compiled files
+*.o
+*.so
+
+# Private files
+.env
+.env.*
+*.key
+*.pem
+
+# Generated files
+patches.h
